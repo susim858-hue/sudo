@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Ruslan</title>
+<!--
+  QO‘LLANMA:
+  1) Shu faylni portfolio-3d.html nomi bilan saqlang.
+  2) Yoniga "images" papkasi oching va rasmlarni quyidagi nomlar bilan qo‘ying:
+     profil.jpg, loyiha1.jpg ... loyiha4.jpg, galereya1.jpg ... galereya3.jpg
+  3) Matnlarni (Ismingiz, email, tavsiflar) o‘zingiznikiga almashtiring.
+  4) Rasm topilmasa, o‘rniga chiroyli gradient ko‘rinadi.
+-->
+<style>
+:root{--bg:#070914;--fg:#eef0ff;--muted:#9aa1c3;--accent:#7c7cff;--accent2:#22d3ee;--card:rgba(20,24,48,.6);--line:rgba(255,255,255,.14)}
+@media(prefers-color-scheme:light){:root{--bg:#f4f6fb;--fg:#0f1222;--muted:#555b75;--accent:#5b5bf0;--accent2:#0ea5c6;--card:rgba(255,255,255,.75);--line:rgba(15,18,34,.14)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:20;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+nav{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 55%,transparent)}
+nav b{font-family:ui-monospace,Menlo,monospace;color:var(--accent2)}
+nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-size:14px}
+nav a:hover{color:var(--fg)}
+main{position:relative;z-index:1}
+section{min-height:100vh;padding:110px 6vw 70px;display:flex;flex-direction:column;justify-content:center;max-width:1150px;margin:auto}
+section.auto{min-height:0}
+.tag{font-family:ui-monospace,Menlo,monospace;color:var(--accent2);font-size:14px}
+h1{font-size:clamp(40px,8vw,84px);line-height:1.05;margin:10px 0;letter-spacing:-2px}
+h1 span,.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(28px,4vw,42px);margin:0 0 30px}
+h2::before{content:"// ";color:var(--accent2);font-family:ui-monospace,Menlo,monospace;font-size:.6em}
+p{color:var(--muted);max-width:640px}
+.type{font-family:ui-monospace,Menlo,monospace;font-size:clamp(16px,2.4vw,22px);min-height:1.6em}
+.type::after{content:"|";animation:bl 1s steps(1) infinite;color:var(--accent)}
+@keyframes bl{50%{opacity:0}}
+.btn{display:inline-block;margin:22px 12px 0 0;padding:12px 24px;border-radius:12px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--fg);transition:transform .2s}
+.btn.p{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:0}
+.btn:hover{transform:translateY(-3px)}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center}
+@media(max-width:800px){.split{grid-template-columns:1fr}}
+/* RASM JOYI */
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:20px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph::after{content:attr(data-label);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-family:ui-monospace,Menlo,monospace;font-size:13px;opacity:.85;text-align:center;padding:10px}
+.ph img{z-index:1}
+.avatar{aspect-ratio:1;max-width:380px;width:100%;justify-self:center;border-radius:50%;border:3px solid var(--line);box-shadow:0 0 70px color-mix(in srgb,var(--accent) 45%,transparent)}
+.about-img{aspect-ratio:4/5;max-width:360px;width:100%;justify-self:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;perspective:900px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;backdrop-filter:blur(12px);transition:transform .15s ease-out,border-color .2s;transform-style:preserve-3d}
+.card:hover{border-color:var(--accent)}
+.card h3{margin:14px 0 6px;transform:translateZ(30px)}
+.card p{margin:0;font-size:14.5px;transform:translateZ(15px)}
+.card .ph{aspect-ratio:16/10;border-radius:12px;transform:translateZ(20px)}
+.card a{color:var(--accent2);font-size:14px;text-decoration:none;display:inline-block;margin-top:10px;margin-right:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips i{font-style:normal;font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--accent2)}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:26px}
+.stats div{font-size:13px;color:var(--muted)}
+.stats strong{display:block;font-size:38px;line-height:1.1}
+.bar{margin:16px 0;max-width:640px}
+.bar div:first-child{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.track{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.tl{border-left:2px solid var(--line);margin-left:8px;padding-left:28px;max-width:720px}
+.tl div{position:relative;margin-bottom:34px}
+.tl div::before{content:"";position:absolute;left:-37px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent2);box-shadow:0 0 14px var(--accent2)}
+.tl small{color:var(--accent2);font-family:ui-monospace,Menlo,monospace}
+.tl h3{margin:2px 0}
+.tl p{margin:0}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.gal .ph{aspect-ratio:4/3;transition:transform .3s}
+.gal .ph:hover{transform:scale(1.04) rotate(-1deg)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.rv.on{opacity:1;transform:none}
+footer{position:relative;z-index:1;text-align:center;padding:30px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<canvas id="bg"></canvas>
+<nav>
+  <b>&lt;Ruslan /&gt;</b>
+  <div><a href="#about">Men haqimda</a><a href="#skills">Ko’nikmalar</a><a href="#exp">Tajriba</a><a href="#projects">Loyihalar</a><a href="#gallery">Galereya</a><a href="#contact">Aloqa</a></div>
+</nav>
+
+<main>
+<!-- HERO -->
+<section id="hero">
+  <div class="split">
+    <div>
+      <div class="tag">// Salom, men</div>
+      <h1>Ruslan<br><span>S.u.d.o Dasturchi</span></h1>
+      <div class="type" id="type"></div>
+      <div><a class="btn p" href="#projects">Loyihalarni ko’rish</a><a class="btn" href="#contact">Bog’lanish</a></div>
+    </div>
+    <!-- RASM: images/profil.jpg -->
+    <div class="ph avatar card" data-label="images/profil.jpg"><img src="images/profil.jpg" alt="Profil rasmi" onerror="this.remove()"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="split">
+    <div class="rv">
+      <h2>Men haqimda</h2>
+      <p>Men veb-ilovalar yarataman: tez, chiroyli va foydalanuvchiga qulay. Men 2019 yil dasturlashni boshlaganman va ko'plab zamonaviy saytlarni yaratganman</p>
+      <p>Men gaming va ishtimoiy tormoq yuritishga qiziqaman, ayniqsa do'stlar ortirishga</p>
+      <div class="stats">
+        <div><strong data-n="20">0</strong>Loyiha</div>
+        <div><strong data-n="3">0</strong>Yillik tajriba</div>
+        <div><strong data-n="15">0</strong>Mijoz</div>
+      </div>
+    </div>
+    <!-- RASM: images/profil2.jpg (ixtiyoriy) -->
+    <div class="ph about-img card rv" data-label="images/profil2.jpg"><img src="images/profil2.jpg" alt="Men haqimda rasm" onerror="this.remove()"></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="auto">
+  <h2 class="rv">Ko’nikmalar</h2>
+  <div class="bar rv"><div><span>HTML / CSS</span><span>90%</span></div><div class="track"><div class="fill" data-w="90"></div></div></div>
+  <div class="bar rv"><div><span>JavaScript</span><span>85%</span></div><div class="track"><div class="fill" data-w="85"></div></div></div>
+  <div class="bar rv"><div><span>Three.js / 3D</span><span>70%</span></div><div class="track"><div class="fill" data-w="70"></div></div></div>
+  <div class="bar rv"><div><span>Node.js / Python</span><span>75%</span></div><div class="track"><div class="fill" data-w="75"></div></div></div>
+  <div class="bar rv"><div><span>Git / Linux</span><span>80%</span></div><div class="track"><div class="fill" data-w="80"></div></div></div>
+  <div class="grid" style="margin-top:40px">
+    <div class="card rv"><h3>Frontend</h3><p>Responsive interfeyslar, animatsiyalar, 3D.</p><div class="chips"><i>HTML</i><i>CSS</i><i>JavaScript</i><i>Three.js</i></div></div>
+    <div class="card rv"><h3>Backend</h3><p>API va ma’lumotlar bazasi bilan ishlash.</p><div class="chips"><i>Node.js</i><i>Python</i><i>SQL</i></div></div>
+    <div class="card rv"><h3>Vositalar</h3><p>Jamoada ishlash va sifatli kod.</p><div class="chips"><i>Git</i><i>Docker</i><i>Linux</i></div></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="exp" class="auto" style="margin-top:80px">
+  <h2 class="rv">Tajriba va ta’lim</h2>
+  <div class="tl">
+    <div class="rv"><small>2025 — hozir</small><h3>Direktor · Sudo</h3><p>Sudo kampaniyasini asoschisi.</p></div>
+    <div class="rv"><small>2023 — 2025</small><h3>Frilans dasturchi</h3><p>Mijozlar uchun veb-saytlar va ilovalar yaratdim.</p></div>
+    <div class="rv"><small>2019 — 2023</small><h3> TATU /</h3><p>Ai muhandis , 3D animator.</p></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="auto" style="margin-top:80px">
+  <h2 class="rv">Loyihalar</h2>
+  <div class="grid">
+    <!-- RASM: images/loyiha1.jpg -->
+    <div class="card rv"><div class="ph" data-label="images/loyiha1.jpg"><img src="images/loyiha1.jpg" alt="Loyiha 1" onerror="this.remove()"></div><h3>Loyiha 1</h3><p>Nima qiladi, qaysi muammoni hal qiladi va natijasi qanday.</p><div class="chips"><i>JS</i><i>API</i></div><a href="#">Jonli ko’rish ↗</a><a href="#">GitHub ↗</a></div>
+    <div class="card rv"><div class="ph" data-label="images/loyiha2.jpg"><img src="images/loyiha2.jpg" alt="Loyiha 2" onerror="this.remove()"></div><h3>Loyiha 2</h3><p>Qisqa tavsif. Havola yoki GitHub manzilini qo’shing.</p><div class="chips"><i>React</i><i>Node</i></div><a href="#">Jonli ko’rish ↗</a><a href="#">GitHub ↗</a></div>
+    <div class="card rv"><div class="ph" data-label="images/loyiha3.jpg"><img src="images/loyiha3.jpg" alt="Loyiha 3" onerror="this.remove()"></div><h3>Loyiha 3</h3><p>Eng yaxshi ishingizni shu yerga qo’ying.</p><div class="chips"><i>Three.js</i></div><a href="#">Jonli ko’rish ↗</a><a href="#">GitHub ↗</a></div>
+    <div class="card rv"><div class="ph" data-label="images/loyiha4.jpg"><img src="images/loyiha4.jpg" alt="Loyiha 4" onerror="this.remove()"></div><h3>Loyiha 4</h3><p>Yana bir loyiha tavsifi.</p><div class="chips"><i>Python</i><i>SQL</i></div><a href="#">Jonli ko’rish ↗</a><a href="#">GitHub ↗</a></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="auto" style="margin-top:80px">
+  <h2 class="rv">Galereya</h2>
+  <div class="gal">
+    <div class="ph rv" data-label="images/galereya1.jpg"><img src="images/galereya1.jpg" alt="Galereya 1" onerror="this.remove()"></div>
+    <div class="ph rv" data-label="images/galereya2.jpg"><img src="images/galereya2.jpg" alt="Galereya 2" onerror="this.remove()"></div>
+    <div class="ph rv" data-label="images/galereya3.jpg"><img src="images/galereya3.jpg" alt="Galereya 3" onerror="this.remove()"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="rv" style="margin-top:60px">
+  <h2>Keling, birga ishlaymiz</h2>
+  <p>Loyiha yoki ish taklifi bormi? Menga yozing.</p>
+  <div><a class="btn p" href="https://mail.google.com/mail/u/0/#sent?compose=CllgCJvrcXcFxBtpvNFTfpvVqwBzKFGDpKpTzpTMMgcTltWXPnQPJMvnmfDGhGbDtGLKzzlLTsq">email@.com</a><a class="btn" href="https://www.instagram.com/sudo.off?utm_source=ig_web_button_share_sheet&cnvx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram</a><a class="btn" href="https://t.me/rafaelyev" target="_blank" rel="noopener">Telegram</a><a class="btn" href="#hero">Tepaga ↑</a></div>
+</section>
+</main>
+<footer>© 2026 Ruslan · HTML, CSS va JS bilan yaratilgan</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  /* Yozilayotgan matn: jumlalarni o’zgartiring */
+  var words=["3D veb-saytlar yarataman","Toza kod yozaman","G’oyalarni ishlaydigan mahsulotga aylantiraman"],wi=0,ci=0,del=false,el=document.getElementById("type");
+  (function tick(){var w=words[wi];ci+=del?-1:1;el.textContent=w.slice(0,ci);var t=del?30:70;
+    if(!del&&ci===w.length){del=true;t=1400}else if(del&&ci===0){del=false;wi=(wi+1)%words.length;t=300}
+    setTimeout(tick,t)})();
+
+  /* Scroll bilan paydo bo’lish, hisoblagich va progress bar */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+    var t=e.target;t.classList.add("on");
+    t.querySelectorAll(".fill").forEach(function(f){f.style.width=f.dataset.w+"%"});
+    t.querySelectorAll("[data-n]").forEach(function(s){var end=+s.dataset.n,v=0;var h=setInterval(function(){v++;s.textContent=v;if(v>=end)clearInterval(h)},60)});
+    io.unobserve(t)})},{threshold:.15});
+  document.querySelectorAll(".rv").forEach(function(n,i){n.style.transitionDelay=(i%3)*0.1+"s";io.observe(n)});
+  var bar=document.getElementById("bar"),sy=0;
+  addEventListener("scroll",function(){sy=scrollY/Math.max(1,document.body.scrollHeight-innerHeight);bar.style.width=(sy*100)+"%"},{passive:true});
+
+  /* 3D tilt kartalar */
+  document.querySelectorAll(".card").forEach(function(c){
+    c.addEventListener("mousemove",function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform="rotateY("+(x*14)+"deg) rotateX("+(-y*14)+"deg) scale(1.03)"});
+    c.addEventListener("mouseleave",function(){c.style.transform=""});
+  });
+
+  /* Three.js 3D sahna */
+  if(!window.THREE)return;
+  var R=new THREE.WebGLRenderer({canvas:document.getElementById("bg"),antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+  var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,1,.1,100);C.position.z=7;
+  var cs=getComputedStyle(document.documentElement),A=new THREE.Color(cs.getPropertyValue("--accent").trim()),B=new THREE.Color(cs.getPropertyValue("--accent2").trim());
+  var G=new THREE.Group();
+  var core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.8,1),new THREE.MeshBasicMaterial({color:A,wireframe:true}));
+  var inner=new THREE.Mesh(new THREE.OctahedronGeometry(.9,0),new THREE.MeshBasicMaterial({color:B,wireframe:true}));
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(2.9,.015,8,160),new THREE.MeshBasicMaterial({color:B}));
+  var ring2=new THREE.Mesh(new THREE.TorusGeometry(3.4,.01,8,160),new THREE.MeshBasicMaterial({color:A}));
+  G.add(core,inner,ring,ring2);S.add(G);
+  var n=1800,p=new Float32Array(n*3);for(var i=0;i<n*3;i++)p[i]=(Math.random()-.5)*40;
+  var geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(p,3));
+  var pts=new THREE.Points(geo,new THREE.PointsMaterial({color:B,size:.045,transparent:true,opacity:.8}));S.add(pts);
+  function size(){var w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();G.scale.setScalar(w<700?.6:1)}
+  addEventListener("resize",size);size();
+  var mx=0,my=0;
+  addEventListener("mousemove",function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  var t=0;
+  (function loop(){requestAnimationFrame(loop);t+=.01;
+    core.rotation.x=t*.6;core.rotation.y=t*.8;inner.rotation.y=-t*1.4;inner.rotation.z=t;
+    ring.rotation.x=1.2+t*.3;ring2.rotation.y=t*.4;ring2.rotation.x=.6;
+    pts.rotation.y=t*.03+sy*2;
+    G.position.x+=(Math.sin(sy*Math.PI*4)*3*(innerWidth<700?.2:1)-G.position.x)*.05;
+    G.position.y+=(-sy*2-G.position.y)*.05;
+    C.position.x+=(mx*2-C.position.x)*.05;C.position.y+=(-my*1.5-C.position.y)*.05;C.lookAt(0,0,0);
+    R.render(S,C)})();
+})();
+</script>
+</body>
+</html>
